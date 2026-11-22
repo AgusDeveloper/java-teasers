@@ -1,5 +1,6 @@
 package com.example.javateasers.api;
 
+import com.example.javateasers.api.controller.AlgorithmController;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -69,4 +70,16 @@ class AlgorithmControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$").value(false));
     }   
+
+    @Test
+    void returnsPairWithRequestedSum() throws Exception {
+        mockMvc.perform(post("/api/algorithms/two-pointer")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"numbers":[1,2,3,4,5],"target":9}
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0]").value(4))
+                .andExpect(jsonPath("$[1]").value(5));
+    }
 }

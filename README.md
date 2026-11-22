@@ -63,6 +63,24 @@ curl -X POST "http://localhost:8080/api/algorithms/palyndrome" \
 
 The response is `true` for `racecar` and `false` for `hello`.
 
+### Find a pair with a target sum
+
+Send a sorted array and the target sum:
+
+```bash
+curl -X POST "http://localhost:8080/api/algorithms/two-pointer" \
+  -H "Content-Type: application/json" \
+  -d '{"numbers":[1,2,3,4,5],"target":9}'
+```
+
+Example response:
+
+```json
+[4,5]
+```
+
+The endpoint returns an empty array (`[]`) when no pair matches.
+
 ## Run the tests
 
 From the project root, run:
@@ -78,10 +96,21 @@ src/
 ├── main/java/com/example/javateasers/
 │   ├── JavaTeasersApplication.java
 │   ├── api/
-│   │   └── AlgorithmController.java
+│   │   ├── controller/
+│   │   │   └── AlgorithmController.java
+│   │   └── dto/
+│   │       ├── request/
+│   │       │   ├── MaximumIndexRequest.java
+│   │       │   └── TwoPointerRequest.java
+│   │       └── response/
+│   │           ├── ApiError.java
+│   │           ├── FibonacciResponse.java
+│   │           └── MaximumIndexResponse.java
 │   └── algorithms/
 │       ├── BruteForce.java
-│       └── Fibonacci.java
+│       ├── Fibonacci.java
+│       ├── Palyndrome.java
+│       └── TwoPointer.java
 └── test/java/com/example/javateasers/
     ├── api/
     │   └── AlgorithmControllerTest.java
