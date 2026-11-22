@@ -27,6 +27,11 @@ public class AlgorithmController {
         return new MaximumIndexResponse(index, request.numbers()[index]);
     }
 
+    @PostMapping ("/palyndrome")
+    public boolean isPalyndrome(@RequestBody String str) {
+        return com.example.javateasers.algorithms.Palyndrome.isPalyndrome(str);
+    }   
+
     @ExceptionHandler(IllegalArgumentException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ApiError handleInvalidArgument(IllegalArgumentException exception) {

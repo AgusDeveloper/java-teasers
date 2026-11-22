@@ -54,4 +54,19 @@ class AlgorithmControllerTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.error").value("numbers must not be null or empty"));
     }
+
+    @Test 
+    void returnsPalyndromeResult() throws Exception {
+        mockMvc.perform(post("/api/algorithms/palyndrome")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("\"racecar\""))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").value(true));
+
+        mockMvc.perform(post("/api/algorithms/palyndrome")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("\"hello\""))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").value(false));
+    }   
 }

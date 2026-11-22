@@ -51,6 +51,18 @@ Expected response:
 
 If the maximum number appears more than once, the first index is returned. Invalid algorithm inputs return HTTP 400 with an error message. Stop the application with `Ctrl+C` in the terminal running it.
 
+### Check for a palindrome
+
+The endpoint path is spelled `palyndrome`:
+
+```bash
+curl -X POST "http://localhost:8080/api/algorithms/palyndrome" \
+  -H "Content-Type: text/plain" \
+  --data "racecar"
+```
+
+The response is `true` for `racecar` and `false` for `hello`.
+
 ## Run the tests
 
 From the project root, run:
