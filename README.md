@@ -138,3 +138,7 @@ src/
 ```
 
 Add new challenge implementations under `src/main/java/com/example/javateasers/algorithms` and their unit tests under the matching package in `src/test/java`.
+
+## Author
+
+Agutin Portillo
