@@ -3,6 +3,7 @@ import com.example.javateasers.algorithms.Fibonacci;
 import com.example.javateasers.algorithms.BruteForce;
 import com.example.javateasers.algorithms.Palyndrome;
 import com.example.javateasers.algorithms.TwoPointer;
+import com.example.javateasers.algorithms.BubbleSort;
 import java.util.List;
 
 import org.springframework.boot.SpringApplication;
@@ -39,5 +40,10 @@ public class JavaTeasersApplication {
             System.out.println("No pair found with sum " + targetSum);
         }   
 
+        BubbleSort bubbleSort = new BubbleSort();
+        int[] unsortedArray = {1, 0, 1, 1, 0, 1, 0, 0, 1, 0};
+        List<Integer> sortedList = bubbleSort.bubbleSort(unsortedArray);    
+        System.out.println("Sorted Array: " + sortedList);
+        
     }
 }

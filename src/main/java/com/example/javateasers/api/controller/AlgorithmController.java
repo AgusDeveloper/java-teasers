@@ -45,6 +45,11 @@ public class AlgorithmController {
         return new TwoPointer().hasPairWithSum(request.getNumbers(), request.getTarget());
     }
 
+    @PostMapping ("/bubble-sort")
+    public List<Integer> bubbleSort(@RequestBody int[] arr) {
+        return new com.example.javateasers.algorithms.BubbleSort().bubbleSort(arr);
+    }   
+
     @ExceptionHandler(IllegalArgumentException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ApiError handleInvalidArgument(IllegalArgumentException exception) {

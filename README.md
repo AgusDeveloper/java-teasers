@@ -81,6 +81,22 @@ Example response:
 
 The endpoint returns an empty array (`[]`) when no pair matches.
 
+### Sort numbers with Bubble Sort
+
+Send a JSON array to the `bubble-sort` endpoint:
+
+```bash
+curl -X POST "http://localhost:8080/api/algorithms/bubble-sort" \
+  -H "Content-Type: application/json" \
+  -d '[5,1,4,2]'
+```
+
+Example response:
+
+```json
+[1,2,4,5]
+```
+
 ## Run the tests
 
 From the project root, run:
@@ -109,6 +125,7 @@ src/
 │   └── algorithms/
 │       ├── BruteForce.java
 │       ├── Fibonacci.java
+│   ├── BubbleSort.java
 │       ├── Palyndrome.java
 │       └── TwoPointer.java
 └── test/java/com/example/javateasers/
