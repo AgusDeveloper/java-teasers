@@ -7,10 +7,55 @@ A small Java 21 and Spring Boot project for practicing Java teasers and coding c
 - JDK 21
 - Maven 3.6.3 or newer
 
-## Run and test
+## Run the application
 
 ```bash
 mvn spring-boot:run
+```
+
+Run this command from the project root and keep the terminal open. Wait for Spring Boot to finish starting before calling an endpoint.
+
+## Call the API endpoints
+
+### Fibonacci
+
+Open this URL in a browser, or call it from a terminal:
+
+```text
+http://localhost:8080/api/algorithms/fibonacci?n=10
+```
+
+Expected response:
+
+```json
+{"input":10,"result":55}
+```
+
+The `n` parameter must be between 0 and 92.
+
+### Find the maximum number's index
+
+In a second Bash terminal, send a POST request with a JSON array:
+
+```bash
+curl -X POST "http://localhost:8080/api/algorithms/maximum-index" \
+  -H "Content-Type: application/json" \
+  -d '{"numbers":[2,4,6,3]}'
+```
+
+Expected response:
+
+```json
+{"index":2,"maximum":6}
+```
+
+If the maximum number appears more than once, the first index is returned. Invalid algorithm inputs return HTTP 400 with an error message. Stop the application with `Ctrl+C` in the terminal running it.
+
+## Run the tests
+
+From the project root, run:
+
+```bash
 mvn test
 ```
 
@@ -20,10 +65,14 @@ mvn test
 src/
 ├── main/java/com/example/javateasers/
 │   ├── JavaTeasersApplication.java
+│   ├── api/
+│   │   └── AlgorithmController.java
 │   └── algorithms/
 │       ├── BruteForce.java
 │       └── Fibonacci.java
 └── test/java/com/example/javateasers/
+    ├── api/
+    │   └── AlgorithmControllerTest.java
     ├── JavaTeasersApplicationTests.java
     └── algorithms/
         ├── BruteForceTest.java
