@@ -2,7 +2,7 @@ package com.example.javateasers.algorithms;
 
 public final class Fibonacci {
 
-    private Fibonacci() {
+    public Fibonacci() {
     }
 
     public static long fibonacci(int n) {

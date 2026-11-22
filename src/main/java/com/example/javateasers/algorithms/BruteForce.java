@@ -2,7 +2,7 @@ package com.example.javateasers.algorithms;
 
 public final class BruteForce {
 
-    private BruteForce() {
+    public BruteForce() {
     }
 
     public static int maximumIndex(int[] numbers) {
