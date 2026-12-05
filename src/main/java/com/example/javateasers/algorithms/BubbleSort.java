@@ -1,15 +1,15 @@
 package com.example.javateasers.algorithms;
-import java.util.List;
-import java.util.Optional;
+
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 public class BubbleSort {
 
     public BubbleSort() {
     }
 
-    public List<Integer> bubbleSort(int[] arr) {
+    public static List<Integer> bubbleSort(int[] arr) {
 
         if (arr == null || arr.length == 0) {
             throw new IllegalArgumentException("Array must not be null or empty");
@@ -36,5 +36,5 @@ public class BubbleSort {
         sortedList = Arrays.stream(arr).boxed().toList();
         return sortedList;
     }
-    
+
 }

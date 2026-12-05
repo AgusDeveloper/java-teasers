@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.javateasers.algorithms.BruteForce;
+import com.example.javateasers.algorithms.BubbleSort;
 import com.example.javateasers.algorithms.Fibonacci;
 import com.example.javateasers.algorithms.Palyndrome;
 import com.example.javateasers.algorithms.TwoPointer;
@@ -53,8 +54,8 @@ public class AlgorithmController {
 
     @PostMapping("/maximum-index")
     public MaximumIndexResponse maximumIndex(@RequestBody MaximumIndexRequest request) {
-        int index = BruteForce.maximumIndex(request.numbers());
-        return new MaximumIndexResponse(index, request.numbers()[index]);
+        int index = BruteForce.maximumIndex(request.getNumbers());
+        return new MaximumIndexResponse(index, request.getNumbers()[index]);
     }
 
     @PostMapping("/palyndrome")
@@ -69,7 +70,7 @@ public class AlgorithmController {
 
     @PostMapping("/bubble-sort")
     public List<Integer> bubbleSort(@RequestBody int[] arr) {
-        return new com.example.javateasers.algorithms.BubbleSort().bubbleSort(arr);
+        return BubbleSort.bubbleSort(arr);
     }
 
     @ExceptionHandler(IllegalArgumentException.class)

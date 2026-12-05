@@ -1,4 +1,14 @@
 package com.example.javateasers.api.dto.request;
 
-public record MaximumIndexRequest(int[] numbers) {
+public class MaximumIndexRequest {
+
+    private final int[] numbers;
+
+    public MaximumIndexRequest(int[] numbers) {
+        this.numbers = numbers;
+    }
+
+    public int[] getNumbers() {
+        return numbers;
+    }
 }

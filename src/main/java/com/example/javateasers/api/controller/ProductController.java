@@ -41,7 +41,7 @@ public class ProductController {
             throw new IllegalArgumentException("request body must not be null");
         }
 
-        return toResponse(productService.create(request.name()));
+        return toResponse(productService.create(request.getName()));
     }
 
     @ExceptionHandler(IllegalArgumentException.class)
@@ -50,6 +50,7 @@ public class ProductController {
         return new ApiError(exception.getMessage());
     }
 
+    //To response method to convert Product to ProductResponse
     private static ProductResponse toResponse(Product product) {
         return new ProductResponse(product.getId(), product.getCreatedAt(), product.getName());
     }
