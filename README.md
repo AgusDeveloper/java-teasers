@@ -9,13 +9,62 @@ A small Java 25 and Spring Boot project for practicing Java teasers and coding c
 
 ## Run the application
 
+Start PostgreSQL in Docker from the project root:
+
 ```bash
+docker compose up -d
+```
+
+The database is `angeles_shop`, available on `localhost:55432`. The Compose file uses
+`postgres` / `postgres` credentials for local practice only. The `products` table
+is created by the container when its data volume is initialized for the first time.
+
+Run the application:
+
+```bash
+export JAVA_HOME=$(/usr/libexec/java_home -v 25)
+export PATH="$JAVA_HOME/bin:$PATH"
 mvn spring-boot:run
 ```
 
 Run this command from the project root and keep the terminal open. Wait for Spring Boot to finish starting before calling an endpoint.
 
 ## Call the API endpoints
+
+### Create a product
+
+```bash
+curl -X POST "http://localhost:8080/api/products" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Coffee"}'
+```
+
+The response includes the generated `id` and `createdAt` timestamp.
+The app uses Spring Data JPA to read `products` as `Product` entities. Product
+creation uses `JdbcTemplate` with PostgreSQL's `INSERT ... RETURNING`; the
+`ProductRowMapper` maps the returned row. For SQL assessment practice, continue
+writing queries directly in DBeaver.
+
+### Read products
+
+```bash
+curl "http://localhost:8080/api/products"
+```
+
+You can also connect with `psql` and practice SQL directly:
+
+```bash
+docker compose exec postgres psql -U postgres -d angeles_shop
+```
+
+For example:
+
+```sql
+INSERT INTO products (name) VALUES ('Tea');
+SELECT id, created_at, name FROM products ORDER BY id;
+UPDATE products SET name = 'Green tea' WHERE name = 'Tea';
+DELETE FROM products WHERE name = 'Green tea';
+```
 
 ### Fibonacci
 
@@ -105,6 +154,9 @@ From the project root, run:
 mvn test
 ```
 
+Stop PostgreSQL when finished with `docker compose down`. Data remains in the
+named Docker volume; use `docker compose down -v` only when you want to delete it.
+
 ## Project structure
 
 ```text
@@ -113,24 +165,42 @@ src/
 │   ├── JavaTeasersApplication.java
 │   ├── api/
 │   │   ├── controller/
-│   │   │   └── AlgorithmController.java
+│   │   │   ├── AlgorithmController.java
+│   │   │   └── ProductController.java
 │   │   └── dto/
 │   │       ├── request/
+│   │       │   ├── CreateProductRequest.java
 │   │       │   ├── MaximumIndexRequest.java
 │   │       │   └── TwoPointerRequest.java
 │   │       └── response/
 │   │           ├── ApiError.java
 │   │           ├── FibonacciResponse.java
-│   │           └── MaximumIndexResponse.java
-│   └── algorithms/
-│       ├── BruteForce.java
-│       ├── Fibonacci.java
-│   ├── BubbleSort.java
-│       ├── Palyndrome.java
-│       └── TwoPointer.java
+│   │           ├── MaximumIndexResponse.java
+│   │           └── ProductResponse.java
+│   ├── algorithms/
+│   │   ├── BruteForce.java
+│   │   ├── BubbleSort.java
+│   │   ├── Fibonacci.java
+│   │   ├── Palyndrome.java
+│   │   └── TwoPointer.java
+│   ├── model/
+│   │   └── Product.java
+│   ├── repository/
+│   │   ├── ProductRepository.java
+│   │   ├── ProductJdbcRepository.java
+│   │   └── ProductRowMapper.java
+│   └── service/
+│       ├── ProductService.java
+│       └── DefaultProductService.java
 └── test/java/com/example/javateasers/
     ├── api/
-    │   └── AlgorithmControllerTest.java
+    │   ├── AlgorithmControllerTest.java
+    │   └── ProductControllerTest.java
+    ├── service/
+    │   └── DefaultProductServiceTest.java
+    ├── repository/
+    │   ├── ProductJdbcRepositoryTest.java
+    │   └── ProductRowMapperTest.java
     ├── JavaTeasersApplicationTests.java
     └── algorithms/
         ├── BruteForceTest.java
