@@ -1,10 +1,10 @@
 # Java Teasers
 
-A small Java 21 and Spring Boot project for practicing Java teasers and coding challenges.
+A small Java 25 and Spring Boot project for practicing Java teasers and coding challenges.
 
 ## Requirements
 
-- JDK 21
+- JDK 25 (latest LTS)
 - Maven 3.6.3 or newer
 
 ## Run the application

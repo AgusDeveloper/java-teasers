@@ -18,7 +18,7 @@
     <description>A Spring Boot workspace for practicing Java teasers and coding challenges</description>
 
     <properties>
-        <java.version>21</java.version>
+        <java.version>25</java.version>
     </properties>
 
     <dependencies>

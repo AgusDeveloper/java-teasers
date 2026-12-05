@@ -1,16 +1,12 @@
 package com.example.javateasers.api.controller;
 
-import com.example.javateasers.algorithms.BruteForce;
-import com.example.javateasers.algorithms.Fibonacci;
-import com.example.javateasers.algorithms.TwoPointer;
-import com.example.javateasers.api.dto.request.MaximumIndexRequest;
-import com.example.javateasers.api.dto.request.TwoPointerRequest;
-import com.example.javateasers.api.dto.response.ApiError;
-import com.example.javateasers.api.dto.response.FibonacciResponse;
-import com.example.javateasers.api.dto.response.MaximumIndexResponse;
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -18,7 +14,15 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
+import com.example.javateasers.algorithms.BruteForce;
+import com.example.javateasers.algorithms.Fibonacci;
+import com.example.javateasers.algorithms.Palyndrome;
+import com.example.javateasers.algorithms.TwoPointer;
+import com.example.javateasers.api.dto.request.MaximumIndexRequest;
+import com.example.javateasers.api.dto.request.TwoPointerRequest;
+import com.example.javateasers.api.dto.response.ApiError;
+import com.example.javateasers.api.dto.response.FibonacciResponse;
+import com.example.javateasers.api.dto.response.MaximumIndexResponse;
 
 @RestController
 @RequestMapping("/api/algorithms")
@@ -29,26 +33,44 @@ public class AlgorithmController {
         return new FibonacciResponse(n, Fibonacci.fibonacci(n));
     }
 
+    @GetMapping("fibo/{n}")
+    public ResponseEntity<FibonacciResponse> fibo(@PathVariable int n) {
+
+        if (n < 0 && n > 99) {
+            System.out.println("HttpStatus.UNAUTHORIZED : " + HttpStatus.UNAUTHORIZED);
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        FibonacciResponse response = new FibonacciResponse(n, Fibonacci.fibonacci(n));
+
+        if (response.getResult() > 0) {
+            return ResponseEntity.status(HttpStatus.OK).body(response);
+        }
+
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build(); //404 
+
+    }
+
     @PostMapping("/maximum-index")
     public MaximumIndexResponse maximumIndex(@RequestBody MaximumIndexRequest request) {
         int index = BruteForce.maximumIndex(request.numbers());
         return new MaximumIndexResponse(index, request.numbers()[index]);
     }
 
-    @PostMapping ("/palyndrome")
+    @PostMapping("/palyndrome")
     public boolean isPalyndrome(@RequestBody String str) {
-        return com.example.javateasers.algorithms.Palyndrome.isPalyndrome(str);
+        return Palyndrome.isPalyndrome(str);
     }
-    
-    @PostMapping ("/two-pointer")
+
+    @PostMapping("/two-pointer")
     public List<Integer> hasPairWithSum(@RequestBody TwoPointerRequest request) {
         return new TwoPointer().hasPairWithSum(request.getNumbers(), request.getTarget());
     }
 
-    @PostMapping ("/bubble-sort")
+    @PostMapping("/bubble-sort")
     public List<Integer> bubbleSort(@RequestBody int[] arr) {
         return new com.example.javateasers.algorithms.BubbleSort().bubbleSort(arr);
-    }   
+    }
 
     @ExceptionHandler(IllegalArgumentException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
