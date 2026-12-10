@@ -25,4 +25,10 @@ public class ProductJdbcRepository {
     public Product insert(String name) {
         return jdbcTemplate.queryForObject(INSERT_PRODUCT_SQL, productRowMapper, name);
     }
+
+    public Product findByIdSQL(long id) {
+        String sql = "SELECT id, created_at, name FROM products WHERE id = ?";
+        return jdbcTemplate.queryForObject(sql, productRowMapper, id);
+    }
+
 }

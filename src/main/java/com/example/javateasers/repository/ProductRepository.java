@@ -9,4 +9,7 @@ import com.example.javateasers.model.Product;
 public interface ProductRepository extends JpaRepository<Product, Long> {
 
     List<Product> findAllByOrderByIdAsc();
+
+    Product findById(long id);
+
 }

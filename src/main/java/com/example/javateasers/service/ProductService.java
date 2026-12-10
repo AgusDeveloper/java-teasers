@@ -9,4 +9,11 @@ public interface ProductService {
     List<Product> findAll();
 
     Product create(String name);
+
+    Product findById(long id);
+
+    Product findByIdSQL(long id);
+
+    List<Product> searchByName(String name);
+
 }

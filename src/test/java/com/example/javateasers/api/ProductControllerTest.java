@@ -74,4 +74,12 @@ class ProductControllerTest {
                         .content("null"))
                 .andExpect(status().isBadRequest());
     }
+
+    @Test
+    void rejectsMissingProductRequestBody() throws Exception {
+        mockMvc.perform(post("/api/products")
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").value("request body must not be null"));
+    }
 }
