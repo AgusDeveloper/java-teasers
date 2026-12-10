@@ -4,12 +4,12 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.OffsetDateTime;
 
-import com.example.javateasers.model.Product;
-import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.Test;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
+
+import com.example.javateasers.model.Product;
 
 class ProductRowMapperTest {
 
@@ -29,4 +29,5 @@ class ProductRowMapperTest {
         assertEquals(createdAt, product.getCreatedAt());
         assertEquals("Coffee", product.getName());
     }
+
 }

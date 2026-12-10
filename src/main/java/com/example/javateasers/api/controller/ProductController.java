@@ -32,17 +32,35 @@ public class ProductController {
     }
 
     @GetMapping
-    public List<ProductResponse> findAll() {
-        return productService.findAll().stream()
+    @ResponseStatus(HttpStatus.OK)
+    public ResponseEntity<List<ProductResponse>> findAll() {
+
+        List<Product> products = productService.findAll();
+
+        List<ProductResponse> response = products.stream()
                 .map(ProductController::toResponse)
                 .toList();
+
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/all-list")
+    @ResponseStatus(HttpStatus.OK)
+    public ResponseEntity<List<Product>> findAllList() {
+        List<Product> products = productService.findAll();
+        return ResponseEntity.ok(products);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ProductResponse> findById(@PathVariable Long id) {
+    @ResponseStatus(HttpStatus.OK)
+    public ResponseEntity<?> findById(@PathVariable Long id) {
         Product product = productService.findByIdSQL(id);
-        return ResponseEntity.ok(toResponse(product));
 
+        if (product == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", "Product with id " + id + " not found"));
+        }
+
+        return ResponseEntity.ok(toResponse(product));
     }
 
     @GetMapping("/search")
