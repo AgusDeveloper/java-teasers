@@ -1,0 +1,33 @@
+<main>
+  <h1>Products</h1>
+
+  @if (loading()) {
+    <p>Loading products...</p>
+  } @else if (errorMessage()) {
+    <p role="alert">{{ errorMessage() }}</p>
+  } @else if (products().length === 0) {
+    <p>No products yet.</p>
+  } @else {
+    <div class="table-container">
+      <table>
+        <caption>Product inventory</caption>
+        <thead>
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Name</th>
+            <th scope="col">Created</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (product of products(); track product.id) {
+            <tr>
+              <td>{{ product.id }}</td>
+              <td>{{ product.name }}</td>
+              <td>{{ product.createdAt | date:'medium' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</main>

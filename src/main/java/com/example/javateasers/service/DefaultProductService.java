@@ -64,4 +64,14 @@ public class DefaultProductService implements ProductService {
         }
         return productRepositoryCustom.searchByName(name.trim());
     }
+
+    @Override
+    public boolean deleteById(long id) {
+        if (!productRepository.existsById(id)) {
+            throw new IllegalArgumentException("Product with id " + id + " not found");
+        }
+        productRepository.deleteById(id);
+        return true;
+    }
+
 }

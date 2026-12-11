@@ -14,6 +14,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
@@ -147,6 +148,26 @@ class ProductControllerTest {
                 .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.error").value("request body must not be null"));
+    }
+
+    @Test
+    void deletesProduct() throws Exception {
+        when(productService.deleteById(2L)).thenReturn(true);
+
+        mockMvc.perform(delete("/api/products/2"))
+                .andExpect(status().isNoContent());
+
+        verify(productService).deleteById(2L);
+    }
+
+    @Test
+    void returnsNotFoundWhenDeletingMissingProduct() throws Exception {
+        when(productService.deleteById(1000L)).thenReturn(false);
+
+        mockMvc.perform(delete("/api/products/1000"))
+                .andExpect(status().isNotFound());
+
+        verify(productService).deleteById(1000L);
     }
 
 }

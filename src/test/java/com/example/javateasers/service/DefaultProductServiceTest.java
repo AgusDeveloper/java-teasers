@@ -37,4 +37,36 @@ class DefaultProductServiceTest {
 
         verify(productJdbcRepository, never()).insert("  ");
     }
+
+    @Test
+    void rejectsNullProductNameWithoutInserting() {
+        assertThrows(IllegalArgumentException.class, () -> productService.create(null));
+
+        verify(productJdbcRepository, never()).insert(null);
+    }
+
+    @Test
+    void rejectsNonExistingProductId() {
+        long nonExistingId = 999L;
+        when(productRepository.existsById(nonExistingId)).thenReturn(false);
+        assertThrows(IllegalArgumentException.class, () -> productService.findById(nonExistingId));
+
+    }
+
+    @Test
+    void deleteByIdThrowsExceptionForNonExistingProduct() {
+        long nonExistingId = 999L;
+        when(productRepository.existsById(nonExistingId)).thenReturn(false);
+        assertThrows(IllegalArgumentException.class, () -> productService.deleteById(nonExistingId));
+    }
+
+    @Test
+    void deleteByIdDeletesExistingProduct() {
+        long existingId = 1L;
+        when(productRepository.existsById(existingId)).thenReturn(true);
+        assertEquals(true, productService.deleteById(existingId));
+        verify(productRepository).deleteById(existingId);
+
+    }
+
 }
