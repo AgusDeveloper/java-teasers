@@ -157,6 +157,18 @@ mvn test
 Stop PostgreSQL when finished with `docker compose down`. Data remains in the
 named Docker volume; use `docker compose down -v` only when you want to delete it.
 
+## Run the Angular frontend
+
+The Angular application is in `frontend/` and displays products from the Spring Boot API. Start PostgreSQL and Spring Boot using the steps above, then run these commands from the repository root:
+
+```bash
+cd frontend
+npm install
+npm start -- --proxy-config proxy.conf.json
+```
+
+Open [http://localhost:4200](http://localhost:4200). The development proxy forwards `/api` requests to the backend at `http://localhost:8080`. See the [Angular frontend README](frontend/README.md) for additional frontend details.
+
 ## Project structure
 
 ```text
